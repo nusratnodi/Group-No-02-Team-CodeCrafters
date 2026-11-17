@@ -21,10 +21,7 @@ import userRoutes from "./routes/users.js"
 import weatherRoutes from "./routes/weather.js"
 import { createServices } from "./services/index.js"
 
-/**
- * Builds the Express application. Everything it depends on is passed in,
- * so tests can use an in-memory database and turn off external APIs.
- */
+
 export function createApp({ db, config = defaultConfig, liveApis = config.liveApis, logRequests = true } = {}) {
   const models = createModels(db)
   const services = createServices({ models, config, liveApis })
@@ -64,7 +61,6 @@ export function createApp({ db, config = defaultConfig, liveApis = config.liveAp
   app.use("/api/expenses", expenseRoutes(ctx))
   app.use("/api", apiNotFound)
 
-  // In production the API also serves the built React app (frontend/dist).
   const indexHtml = path.join(config.frontendDist, "index.html")
   if (fs.existsSync(indexHtml)) {
     app.use(express.static(config.frontendDist, { index: false }))
